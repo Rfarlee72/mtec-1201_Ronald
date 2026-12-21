@@ -1,23 +1,42 @@
 
 let balls = [];
-let ballAmt = 1000;
+let ballsAmt = 6;
 let emoji;
 let emoji1;
+let colors = ["yellow", "green", "blue", "red", "orange", "purple"]
+let emojis = [];
+let position = 0;
 
 function preload() {
-  emoji = loadImage("Emoji.jpg")
+  happy = loadImage("Smile.jpg");
+  emojis.push(happy);
+
+  silly = loadImage("Emoji_Silly.png");
+  emojis.push(silly);
+
+  sad = loadImage("Sad.jpg");
+  emojis.push(sad);
+
+  anger = loadImage("Anger.jpg");
+  emojis.push(anger);
+
+  excited = loadImage("Hyped_Up.jpg");
+  emojis.push(excited);
+  
+  fear = loadImage("Scared.jpg");
+  emojis.push(fear);
 }
 
 function setup() {
   createCanvas(1000, 600);
-  for (let i = 0; i < ballAmt; i++) {
+  for (let i = 0; i < ballsAmt; i++) {
     let x = random(width);
     let y = random(height);
     let size = random(10, 100);
     let color = [random(255), random(255), random(255), 50];
     balls.push(new Ball(x, y, size, color));
   }
-  emoji1 = new Emoji(20, 20, 100, emoji);
+  emoji1 = new Emoji(20, 20, 100, emojis[0]);
   /*
   ball = new Ball(100, 200, 20, "blue");
   ball2 = new Ball(300, 300, 50, "red");*/
@@ -27,10 +46,10 @@ function setup() {
 }
 
 function draw() {
-  background(40);
+  background(colors[position]);
   emoji1.show();
   emoji1.move();
-  for (let i = 0; i < ballAmt; i++) {
+  for (let i = 0; i < ballsAmt; i++) {
     balls[i].show();
     balls[i].move();
   }
@@ -39,6 +58,17 @@ function draw() {
   ellipse(ball.x, ball.y, ball.size);
   ellipse(ball2.x, ball2.y, ball2.size);
   ball.x += random(-5, 5);*/
+}
+
+function keyPressed() {
+  if (key === "a") {
+    position = position - 1;
+    emoji1.img = emojis[position];
+  }
+  if (key === "d") {
+    position = position + 1;
+    emoji1.img = emojis[position];
+  }
 }
 
 class Ball {

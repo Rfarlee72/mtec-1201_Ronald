@@ -6,7 +6,7 @@ let yPositions = [];
 let colors = [];
 
 function setup() {
-  createCanvas(600, 600);
+  createCanvas(900, 600);
 }
 
 function draw() {
@@ -15,7 +15,7 @@ function draw() {
   for (let i = 0; i < xPositions.length; i++) {
     xPositions[i] += 1;
     fill(colors[i]);
-    circle(xPositions[i], yPositions[i], 65);
+    circle(xPositions[i], yPositions[i], 35);
   }
 }
 
