@@ -1,56 +1,71 @@
 /*
 <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
- Nested FOR loops with interactivity 
+ Exploring multiple patterns with the same loop structure
 
- A loop withing a loop lets us create a 2D grid
- out of individual squares. 
-Check out this video by Dan Shiffman for more about nested loops: 
- https://thecodingtrain.com/tracks/code-programming-with-p5-js/code/4-loops/2-nested 
+ This sketch uses one nested FOR loop over the
+ same values, but creates different patterns depending 
+ on how it uses those values to draw shapes.
  
+ Clicking the mouse changes the pattern that's drawn.
 
- Q: How can we create interaction with a for loop?
- 
- A: You can sneak a conditional statement into that for loop!
- 
- In this example, each individual square in the grid 
- changes color with mouse hover
  <><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
  */
 
- // variable to set the size of the squares
- const size = 100;
+// variable to set the amount values change between each loop
+const spacing = 40;
+
+// variable to track which pattern to draw
+let pattern = 0;
  
  function setup() 
  {
-   createCanvas(700, 700);
+   createCanvas(windowWidth, windowHeight);
  }
  
  function draw() 
  {
-
-
-   // The first for loop moves through changing
-   // x values (left to right)
-   for (let x = 0; x < width; x = x + size) 
+    background("white");
+    noFill();
+    strokeWeight(1);
+ 
+   // for loop drawing squares
+   for (let x = 0; x < width; x = x + spacing) 
    {
-	// For each x value, we use a second for loop
-	// moving through changing y values -- drawing
-	// one column of squares
-	for (let y = 0; y < height; y = y + size) 
-	{
-		// Check if the mouse is inside the square at x, y; 
-		// set the fill color accordingly.
-		if(mouseX > x && mouseX < x + size
-		  && mouseY > y && mouseY < y + size 
-		) {
-			fill("brown");
-		} else {
-			fill(200, 220, 195);
-		}
+    for (let y = 0; y < height; y = y + spacing) 
+    {
+      // conditional switch depending on the value of pattern
+    
+      if(pattern === 0) {
+        // first pattern: scaling squares
 
-		// draw a square at x, y
-		rect(x, y, 100, 100);
-	}
+        // draw squares bigger as mouse moves right
+        let size = mouseX/width * spacing;
+        square(x, y, size);
+        
+      } 
+      else if(pattern === 1) {
+        // second pattern: lines
+
+        // draw lines from mouseX and mouseY to 
+        // each point (x, y)
+        line(mouseX, mouseY, x, y);
+      } 
+      else if(pattern === 2) {
+        // third pattern: scaling + moving circles
+        let scale = height/mouseY * 2;
+        let size = (height - y) * scale
+        circle(x, mouseY, size);
+      } 
+  
+    }
    }
  
+ }
+
+ // increment the pattern number when the mouse is pressed
+ function mousePressed() {
+  pattern += 1;
+  if(pattern >= 3) {
+    pattern = 0
+  }
  }
